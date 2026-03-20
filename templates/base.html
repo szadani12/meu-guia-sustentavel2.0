@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Manual de Sustentabilidade{% endblock %} | GuiaSustentável</title>
+  <meta name="description" content="Manual passo a passo sobre descarbonização, eficiência energética e performance sustentável." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="{{ url_for('index') }}" class="nav-logo">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">GuiaSustentável</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Início</a></li>
+        <li class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">Módulos ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="{{ url_for('module', module_key='descarbonizacao') }}">🌍 Descarbonização</a></li>
+            <li><a href="{{ url_for('module', module_key='eficiencia-energetica') }}">💡 Eficiência Energética</a></li>
+            <li><a href="{{ url_for('module', module_key='performance-sustentavel') }}">🏆 Performance Sustentável</a></li>
+          </ul>
+        </li>
+        <li><a href="{{ url_for('glossario') }}" class="nav-link {% if request.endpoint == 'glossario' %}active{% endif %}">Glossário</a></li>
+        <li><a href="{{ url_for('sobre') }}" class="nav-link {% if request.endpoint == 'sobre' %}active{% endif %}">Sobre</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">GuiaSustentável</span>
+        <p>Manual educativo sobre descarbonização, eficiência energética e performance sustentável.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Módulos</h4>
+        <ul>
+          <li><a href="{{ url_for('module', module_key='descarbonizacao') }}">Descarbonização</a></li>
+          <li><a href="{{ url_for('module', module_key='eficiencia-energetica') }}">Eficiência Energética</a></li>
+          <li><a href="{{ url_for('module', module_key='performance-sustentavel') }}">Performance Sustentável</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="{{ url_for('glossario') }}">Glossário</a></li>
+          <li><a href="{{ url_for('sobre') }}">Sobre o Projeto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 GuiaSustentável — Conteúdo educativo sobre sustentabilidade e clima.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

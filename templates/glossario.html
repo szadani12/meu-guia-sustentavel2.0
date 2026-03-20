@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block title %}Glossário{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ url_for('index') }}">Início</a>
+      <span>›</span>
+      <span>Glossário</span>
+    </div>
+    <h1 class="page-hero-title">📖 Glossário de Sustentabilidade</h1>
+    <p class="page-hero-subtitle">Definições dos principais termos e siglas utilizados nos módulos deste manual.</p>
+  </div>
+</section>
+
+<!-- GLOSSARY CONTENT -->
+<section class="glossary-section">
+  <div class="container">
+
+    <!-- Filtro por letra -->
+    <div class="glossary-filter">
+      <span class="filter-label">Filtrar por letra:</span>
+      <div class="filter-letters" id="filterLetters">
+        <button class="filter-btn active" data-letter="all">Todos</button>
+        <button class="filter-btn" data-letter="A">A</button>
+        <button class="filter-btn" data-letter="B">B</button>
+        <button class="filter-btn" data-letter="C">C</button>
+        <button class="filter-btn" data-letter="D">D</button>
+        <button class="filter-btn" data-letter="E">E</button>
+        <button class="filter-btn" data-letter="G">G</button>
+        <button class="filter-btn" data-letter="I">I</button>
+        <button class="filter-btn" data-letter="K">K</button>
+        <button class="filter-btn" data-letter="M">M</button>
+        <button class="filter-btn" data-letter="N">N</button>
+        <button class="filter-btn" data-letter="P">P</button>
+        <button class="filter-btn" data-letter="R">R</button>
+        <button class="filter-btn" data-letter="S">S</button>
+        <button class="filter-btn" data-letter="T">T</button>
+      </div>
+    </div>
+
+    <div class="glossary-grid" id="glossaryGrid">
+
+      <div class="glossary-item" data-letter="A">
+        <div class="glossary-term">Acordo de Paris</div>
+        <div class="glossary-def">Tratado internacional adotado em 2015 por 196 países com o objetivo de limitar o aquecimento global a 1,5 °C acima dos níveis pré-industriais e fortalecer a capacidade dos países de lidar com os impactos das mudanças climáticas.</div>
+        <div class="glossary-tag green-tag">Descarbonização</div>
+      </div>
+
+      <div class="glossary-item" data-letter="A">
+        <div class="glossary-term">Adicionalidade</div>
+        <div class="glossary-def">Princípio que garante que um projeto de compensação de carbono gera reduções de emissões que não teriam ocorrido sem o financiamento do crédito de carbono. É um critério essencial para a integridade dos mercados de carbono.</div>
+        <div class="glossary-tag green-tag">Descarbonização</div>
+      </div>
+
+      <div class="glossary-item" data-letter="B">
+        <div class="glossary-term">Baseline (Linha de Base)</div>
+        <div class="glossary-def">Nível de referência de emissões ou consumo energético estabelecido antes da implementação de medidas de redução. Serve como ponto de comparação para medir o progresso e a efetividade das ações implementadas.</div>
+        <div class="glossary-tag multi-tag">Todos os módulos</div>
+      </div>
+
+      <div class="glossary-item" data-letter="B">
+        <div class="glossary-term">BMS (Building Management System)</div>
+        <div class="glossary-def">Sistema de automação predial que monitora e controla sistemas mecânicos, elétricos e de climatização de edificações. Permite otimizar o consumo de energia e garantir conforto com eficiência.</div>
+        <div class="glossary-tag yellow-tag">Eficiência Energética</div>
+      </div>
+
+      <div class="glossary-item" data-letter="C">
+        <div class="glossary-term">CDP (Carbon Disclosure Project)</div>
+        <div class="glossary-def">Organização sem fins lucrativos que gerencia um sistema global de divulgação de informações ambientais para investidores, empresas, cidades e governos. Empresas respondem ao questionário CDP anualmente para demonstrar transparência climática.</div>
+        <div class="glossary-tag blue-tag">Performance Sustentável</div>
+      </div>
+
+      <div class="glossary-item" data-letter="C">
+        <div class="glossary-term">CCS (Carbon Capture and Storage)</div>
+        <div class="glossary-def">Tecnologia de captura e armazenamento de carbono que remove CO₂ da atmosfera ou de fontes industriais e o armazena em formações geológicas subterrâneas, evitando sua liberação na atmosfera.</div>
+        <div class="glossary-tag green-tag">Descarbonização</div>
+      </div>
+
+      <div class="glossary-item" data-letter="C">
+        <div class="glossary-term">CO₂e (Dióxido de Carbono Equivalente)</div>
+        <div class="glossary-def">Unidade de medida que expressa o impacto de diferentes gases de efeito estufa em termos equivalentes ao CO₂, considerando seu potencial de aquecimento global (GWP). Permite comparar e agregar emissões de diferentes gases.</div>
+        <div class="glossary-tag green-tag">Descarbonização</div>
+      </div>
+
+      <div class="glossary-item" data-letter="C">
+        <div class="glossary-term">CSRD (Corporate Sustainability Reporting Directive)</div>
+        <div class="glossary-def">Diretiva europeia que torna obrigatório o reporte de sustentabilidade para empresas de médio e grande porte na União Europeia, com vigência a partir de 2025. Impacta empresas brasileiras com operações ou parceiros na Europa.</div>
+        <div class="glossary-tag blue-tag">Performance Sustentável</div>
+      </div>
+
+      <div class="glossary-item" data-letter="D">
+        <div class="glossary-term">Descarbonização</div>
+        <div class="glossary-def">Processo de redução sistemática das emissões de dióxido de carbono (CO₂) e outros gases de efeito estufa resultantes de atividades humanas, com o objetivo de alcançar emissões líquidas zero (net zero).</div>
+        <div class="glossary-tag green-tag">Descarbonização</div>
+      </div>
+
+      <div class="glossary-item" data-letter="E">
+        <div class="glossary-term">Economia Circular</div>
+        <div class="glossary-def">Modelo econômico que visa eliminar resíduos e a poluição, manter produtos e materiais em uso pelo maior tempo possível e regenerar sistemas naturais. Opõe-se ao modelo linear de "produzir, usar e descartar".</div>
+        <div class="glossary-tag blue-tag">Performance Sustentável</div>
+      </div>
+
+      <div class="glossary-item" data-letter="E">
+        <div class="glossary-term">Eficiência Energética</div>
+        <div class="glossary-def">Capacidade de realizar a mesma atividade ou obter o mesmo resultado utilizando menor quantidade de energia. Envolve otimização de processos, substituição de equipamentos e mudanças comportamentais.</div>
+        <div class="glossary-tag yellow-tag">Eficiência Energética</div>
+      </div>
+
+      <div class="glossary-item" data-letter="E">
+        <div class="glossary-term">ESG (Environmental, Social and Governance)</div>
+        <div class="glossary-def">Conjunto de critérios ambientais, sociais e de governança utilizados para avaliar o desempenho sustentável de empresas e organizações. Tornou-se um padrão global para investidores, reguladores e stakeholders.</div>
+        <div class="glossary-tag blue-tag">Performance Sustentável</div>
+      </div>
+
+      <div class="glossary-item" data-letter="E">
+        <div class="glossary-term">Escopos 1, 2 e 3</div>
+        <div class="glossary-def">Classificação do GHG Protocol para emissões de gases de efeito estufa. Escopo 1: emissões diretas. Escopo 2: emissões indiretas de energia comprada. Escopo 3: todas as outras emissões indiretas na cadeia de valor.</div>
+        <div class="glossary-tag green-tag">Descarbonização</div>
+      </div>
+
+      <div class="glossary-item" data-letter="G">
+        <div class="glossary-term">GEE (Gases de Efeito Estufa)</div>
+        <div class="glossary-def">Gases que absorvem e emitem radiação infravermelha, contribuindo para o aquecimento da atmosfera terrestre. Os principais são: CO₂, CH₄ (metano), N₂O (óxido nitroso), HFCs, PFCs e SF₆.</div>
+        <div class="glossary-tag green-tag">Descarbonização</div>
+      </div>
+
+      <div class="glossary-item" data-letter="G">
+        <div class="glossary-term">GHG Protocol</div>
+        <div class="glossary-def">Protocolo de Gases de Efeito Estufa — padrão internacional mais amplamente utilizado para quantificar e gerenciar emissões de GEE. Desenvolvido pelo WRI e WBCSD, é a base para inventários corporativos de carbono.</div>
+        <div class="glossary-tag green-tag">Descarbonização</div>
+      </div>
+
+      <div class="glossary-item" data-letter="G">
+        <div class="glossary-term">GRI (Global Reporting Initiative)</div>
+        <div class="glossary-def">Organização internacional que estabelece os padrões mais utilizados globalmente para relatórios de sustentabilidade. Os GRI Standards cobrem temas econômicos, ambientais e sociais.</div>
+        <div class="glossary-tag blue-tag">Performance Sustentável</div>
+      </div>
+
+      <div class="glossary-item" data-letter="G">
+        <div class="glossary-term">Greenwashing</div>
+        <div class="glossary-def">Prática de comunicar falsas alegações ou exagerar práticas sustentáveis para criar uma imagem positiva sem correspondência real com ações concretas. É considerado uma forma de desinformação e pode gerar consequências legais e reputacionais.</div>
+        <div class="glossary-tag blue-tag">Performance Sustentável</div>
+      </div>
+
+      <div class="glossary-item" data-letter="I">
+        <div class="glossary-term">IEE (Índice de Eficiência Energética)</div>
+        <div class="glossary-def">Indicador que mede o consumo de energia em relação a uma variável de produção ou atividade (ex: kWh/m², kWh/tonelada produzida). Permite comparar o desempenho energético ao longo do tempo ou entre instalações similares.</div>
+        <div class="glossary-tag yellow-tag">Eficiência Energética</div>
+      </div>
+
+      <div class="glossary-item" data-letter="I">
+        <div class="glossary-term">ISO 50001</div>
+        <div class="glossary-def">Norma internacional para sistemas de gestão de energia que fornece uma estrutura para organizações estabelecerem sistemas e processos para melhorar o desempenho energético, incluindo eficiência, uso e consumo de energia.</div>
+        <div class="glossary-tag yellow-tag">Eficiência Energética</div>
+      </div>
+
+      <div class="glossary-item" data-letter="K">
+        <div class="glossary-term">KPI (Key Performance Indicator)</div>
+        <div class="glossary-def">Indicador-chave de desempenho — métrica utilizada para avaliar o progresso em direção a objetivos específicos. No contexto de sustentabilidade, KPIs medem o desempenho ambiental, social e de governança da organização.</div>
+        <div class="glossary-tag blue-tag">Performance Sustentável</div>
+      </div>
+
+      <div class="glossary-item" data-letter="M">
+        <div class="glossary-term">Materialidade</div>
+        <div class="glossary-def">Processo de identificação e priorização dos temas ESG mais relevantes para uma organização e seus stakeholders. A análise de materialidade determina quais tópicos devem ser incluídos no relatório de sustentabilidade.</div>
+        <div class="glossary-tag blue-tag">Performance Sustentável</div>
+      </div>
+
+      <div class="glossary-item" data-letter="N">
+        <div class="glossary-term">Net Zero</div>
+        <div class="glossary-def">Estado em que as emissões de gases de efeito estufa produzidas são compensadas pelas remoções de carbono da atmosfera, resultando em emissões líquidas iguais a zero. Meta global estabelecida para 2050 pelo IPCC.</div>
+        <div class="glossary-tag green-tag">Descarbonização</div>
+      </div>
+
+      <div class="glossary-item" data-letter="P">
+        <div class="glossary-term">Payback</div>
+        <div class="glossary-def">Período de tempo necessário para recuperar o investimento inicial em uma medida de eficiência energética ou projeto sustentável, por meio das economias geradas. Quanto menor o payback, mais atrativo o investimento.</div>
+        <div class="glossary-tag yellow-tag">Eficiência Energética</div>
+      </div>
+
+      <div class="glossary-item" data-letter="R">
+        <div class="glossary-term">REDD+ (Reducing Emissions from Deforestation and Forest Degradation)</div>
+        <div class="glossary-def">Mecanismo internacional que oferece incentivos financeiros a países em desenvolvimento para reduzir emissões provenientes do desmatamento e da degradação florestal, além de promover a conservação e o manejo sustentável de florestas.</div>
+        <div class="glossary-tag green-tag">Descarbonização</div>
+      </div>
+
+      <div class="glossary-item" data-letter="R">
+        <div class="glossary-term">ROI (Return on Investment)</div>
+        <div class="glossary-def">Retorno sobre investimento — métrica financeira que calcula o ganho ou perda gerado por um investimento em relação ao seu custo. Em projetos de sustentabilidade, considera tanto retornos financeiros quanto ambientais e sociais.</div>
+        <div class="glossary-tag yellow-tag">Eficiência Energética</div>
+      </div>
+
+      <div class="glossary-item" data-letter="S">
+        <div class="glossary-term">SBTi (Science Based Targets initiative)</div>
+        <div class="glossary-def">Iniciativa que fornece às empresas um caminho claramente definido para reduzir emissões em linha com os objetivos do Acordo de Paris. As metas validadas pelo SBTi são reconhecidas como as mais rigorosas e cientificamente embasadas.</div>
+        <div class="glossary-tag green-tag">Descarbonização</div>
+      </div>
+
+      <div class="glossary-item" data-letter="T">
+        <div class="glossary-term">TCFD (Task Force on Climate-related Financial Disclosures)</div>
+        <div class="glossary-def">Força-tarefa que desenvolveu recomendações para divulgação de informações financeiras relacionadas ao clima, ajudando investidores e outros stakeholders a entender os riscos e oportunidades climáticos das organizações.</div>
+        <div class="glossary-tag blue-tag">Performance Sustentável</div>
+      </div>
+
+      <div class="glossary-item" data-letter="T">
+        <div class="glossary-term">Transição Energética</div>
+        <div class="glossary-def">Processo de mudança do sistema energético global baseado em combustíveis fósseis para um sistema baseado em fontes de energia renováveis e de baixo carbono, como solar, eólica, hidrelétrica e hidrogênio verde.</div>
+        <div class="glossary-tag multi-tag">Todos os módulos</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

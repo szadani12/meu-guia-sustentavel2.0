@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Sobre{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ url_for('index') }}">Início</a>
+      <span>›</span>
+      <span>Sobre</span>
+    </div>
+    <h1 class="page-hero-title">🌿 Sobre o GuiaSustentável</h1>
+    <p class="page-hero-subtitle">Um manual educativo gratuito sobre sustentabilidade, criado para democratizar o conhecimento sobre clima e negócios responsáveis.</p>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-main">
+        <h2>Nossa Missão</h2>
+        <p>
+          O <strong>GuiaSustentável</strong> nasceu da necessidade de tornar acessível o conhecimento sobre sustentabilidade corporativa e ambiental. Em um mundo onde as mudanças climáticas representam o maior desafio da humanidade, acreditamos que a informação de qualidade é o primeiro passo para a ação.
+        </p>
+        <p>
+          Este manual foi desenvolvido com base nos principais frameworks e metodologias globais de sustentabilidade, incluindo o <strong>GHG Protocol</strong>, os padrões <strong>GRI</strong>, a iniciativa <strong>SBTi</strong>, o framework <strong>TCFD</strong> e as diretrizes da <strong>ISO 50001</strong>.
+        </p>
+
+        <h2>O que você encontra aqui</h2>
+        <div class="about-features">
+          <div class="about-feature">
+            <span class="about-feature-icon">🌍</span>
+            <div>
+              <h4>Descarbonização</h4>
+              <p>5 passos para mapear, reduzir e compensar emissões de gases de efeito estufa, do inventário GHG às metas net zero.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <span class="about-feature-icon">💡</span>
+            <div>
+              <h4>Eficiência Energética</h4>
+              <p>6 passos para diagnosticar, planejar e implementar medidas de eficiência energética com foco em ROI e sustentabilidade.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <span class="about-feature-icon">🏆</span>
+            <div>
+              <h4>Performance Sustentável</h4>
+              <p>6 passos para integrar ESG à estratégia de negócios, medir resultados e liderar a transição sustentável.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>Frameworks e Referências</h2>
+        <p>Todo o conteúdo deste manual é baseado em metodologias e frameworks reconhecidos internacionalmente:</p>
+        <div class="references-grid">
+          <div class="reference-item">
+            <strong>GHG Protocol</strong>
+            <span>Inventário de emissões corporativas</span>
+          </div>
+          <div class="reference-item">
+            <strong>SBTi</strong>
+            <span>Metas baseadas em ciência</span>
+          </div>
+          <div class="reference-item">
+            <strong>GRI Standards</strong>
+            <span>Relatórios de sustentabilidade</span>
+          </div>
+          <div class="reference-item">
+            <strong>TCFD</strong>
+            <span>Divulgação de riscos climáticos</span>
+          </div>
+          <div class="reference-item">
+            <strong>ISO 50001</strong>
+            <span>Gestão de energia</span>
+          </div>
+          <div class="reference-item">
+            <strong>CDP</strong>
+            <span>Transparência ambiental</span>
+          </div>
+          <div class="reference-item">
+            <strong>UN SDGs / ODS</strong>
+            <span>Objetivos de Desenvolvimento Sustentável</span>
+          </div>
+          <div class="reference-item">
+            <strong>Acordo de Paris</strong>
+            <span>Meta climática global 1,5 °C</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-sidebar">
+        <div class="about-stats-card">
+          <h3>O Manual em Números</h3>
+          <div class="about-stat">
+            <span class="about-stat-num">3</span>
+            <span class="about-stat-label">Módulos temáticos</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">17</span>
+            <span class="about-stat-label">Passos detalhados</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">8+</span>
+            <span class="about-stat-label">Frameworks de referência</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">30+</span>
+            <span class="about-stat-label">Termos no glossário</span>
+          </div>
+        </div>
+
+        <div class="about-cta-card">
+          <h3>Comece agora</h3>
+          <p>Escolha o módulo que melhor se encaixa no seu momento atual.</p>
+          <a href="{{ url_for('module', module_key='descarbonizacao') }}" class="btn btn-primary" style="width:100%;text-align:center;display:block;margin-bottom:0.75rem;">🌍 Descarbonização</a>
+          <a href="{{ url_for('module', module_key='eficiencia-energetica') }}" class="btn btn-outline" style="width:100%;text-align:center;display:block;margin-bottom:0.75rem;">💡 Eficiência Energética</a>
+          <a href="{{ url_for('module', module_key='performance-sustentavel') }}" class="btn btn-outline" style="width:100%;text-align:center;display:block;">🏆 Performance Sustentável</a>
+        </div>
+
+        <div class="about-disclaimer-card">
+          <h4>⚠️ Aviso</h4>
+          <p>Este manual tem caráter exclusivamente educativo. Para implementação em sua organização, recomendamos consultar especialistas certificados em sustentabilidade, auditores energéticos e consultores ESG.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

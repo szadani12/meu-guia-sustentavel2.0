@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}{{ module.title }}{% endblock %}
+
+{% block content %}
+
+<!-- MODULE HERO -->
+<section class="module-hero {{ module.color }}-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ url_for('index') }}">Início</a>
+      <span>›</span>
+      <span>{{ module.title }}</span>
+    </div>
+    <div class="module-hero-content">
+      <div class="module-hero-icon">{{ module.icon }}</div>
+      <div class="module-hero-text">
+        <div class="module-hero-badge">Módulo Completo · {{ module.steps|length }} Passos</div>
+        <h1>{{ module.title }}</h1>
+        <p class="module-hero-subtitle">{{ module.subtitle }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE INTRO -->
+<section class="module-intro-section">
+  <div class="container">
+    <div class="module-intro-grid">
+      <div class="module-intro-text">
+        <h2>O que é {{ module.title }}?</h2>
+        <p>{{ module.intro }}</p>
+        <a href="{{ url_for('step', module_key=module_key, step_number=1) }}" class="btn btn-primary">
+          Começar pelo Passo 1 →
+        </a>
+      </div>
+      <div class="module-progress-card">
+        <h3>Passos deste Módulo</h3>
+        <div class="steps-list">
+          {% for s in module.steps %}
+          <a href="{{ url_for('step', module_key=module_key, step_number=s.number) }}" class="step-list-item">
+            <div class="step-list-number {{ module.color }}-number">{{ s.number }}</div>
+            <div class="step-list-info">
+              <span class="step-list-icon">{{ s.icon }}</span>
+              <span class="step-list-title">{{ s.title }}</span>
+            </div>
+            <span class="step-list-arrow">→</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS OVERVIEW -->
+<section class="steps-overview-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Visão Geral</span>
+      <h2 class="section-title">Os {{ module.steps|length }} Passos de {{ module.title }}</h2>
+    </div>
+    <div class="steps-cards-grid">
+      {% for s in module.steps %}
+      <div class="step-overview-card {{ module.color }}-border">
+        <div class="step-overview-header">
+          <div class="step-overview-number {{ module.color }}-bg">{{ s.number }}</div>
+          <div class="step-overview-icon">{{ s.icon }}</div>
+        </div>
+        <h3 class="step-overview-title">{{ s.title }}</h3>
+        <p class="step-overview-desc">{{ s.description }}</p>
+        <a href="{{ url_for('step', module_key=module_key, step_number=s.number) }}" class="step-overview-link {{ module.color }}-link">
+          Ver detalhes →
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- OTHER MODULES -->
+<section class="other-modules-section">
+  <div class="container">
+    <h3 class="other-modules-title">Explore outros módulos</h3>
+    <div class="other-modules-grid">
+      {% for key, mod in modules.items() %}
+        {% if key != module_key %}
+        <a href="{{ url_for('module', module_key=key) }}" class="other-module-card">
+          <span class="other-module-icon">{{ mod.icon }}</span>
+          <span class="other-module-name">{{ mod.title }}</span>
+          <span class="other-module-steps">{{ mod.steps|length }} passos</span>
+        </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

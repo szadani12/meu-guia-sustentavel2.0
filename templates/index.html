@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Início{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-particles">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="hero-container">
+    <div class="hero-badge">Manual Educativo · Edição 2025</div>
+    <h1 class="hero-title">
+      Guia Completo de<br/>
+      <span class="gradient-text">Sustentabilidade</span>
+    </h1>
+    <p class="hero-subtitle">
+      Aprenda passo a passo como implementar descarbonização, eficiência energética
+      e performance sustentável na sua organização ou vida pessoal.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('module', module_key='descarbonizacao') }}" class="btn btn-primary">
+        Começar Agora
+      </a>
+      <a href="#modulos" class="btn btn-outline">
+        Ver Módulos
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">3</span>
+        <span class="stat-label">Módulos</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-number">17</span>
+        <span class="stat-label">Passos</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">Gratuito</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO SECTION -->
+<section class="intro-section">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="intro-icon green">🌡️</div>
+        <h3>Por que isso importa?</h3>
+        <p>O planeta aqueceu 1,1 °C desde a era pré-industrial. Sem ação imediata, podemos ultrapassar 1,5 °C até 2030, com consequências irreversíveis para ecossistemas e sociedades.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-icon blue">💼</div>
+        <h3>Para empresas e pessoas</h3>
+        <p>Sustentabilidade não é custo — é investimento. Empresas sustentáveis atraem mais investimentos, talentos e clientes, além de reduzirem riscos regulatórios e operacionais.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-icon yellow">📚</div>
+        <h3>Como usar este guia</h3>
+        <p>Cada módulo apresenta um tema com passos práticos e sequenciais. Siga a ordem sugerida ou acesse diretamente o tópico de seu interesse. Tudo baseado em frameworks globais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES SECTION -->
+<section class="modules-section" id="modulos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Conteúdo do Manual</span>
+      <h2 class="section-title">Escolha seu Módulo</h2>
+      <p class="section-subtitle">Três módulos completos, cada um com passos detalhados, dicas práticas e referências técnicas.</p>
+    </div>
+
+    <div class="modules-grid">
+
+      <!-- Módulo 1: Descarbonização -->
+      <div class="module-card green-card">
+        <div class="module-card-header">
+          <div class="module-icon-large">🌍</div>
+          <div class="module-badge green-badge">5 Passos</div>
+        </div>
+        <h3 class="module-card-title">Descarbonização</h3>
+        <p class="module-card-desc">
+          Entenda como mapear, reduzir e compensar emissões de gases de efeito estufa.
+          Do inventário GHG às metas net zero, com metodologias reconhecidas globalmente.
+        </p>
+        <ul class="module-steps-preview">
+          <li>📊 Inventário de Emissões (GHG Protocol)</li>
+          <li>🎯 Metas Baseadas em Ciência (SBTi)</li>
+          <li>⚡ Implementação de Soluções</li>
+          <li>🌱 Compensação de Emissões</li>
+          <li>📈 Monitoramento Contínuo</li>
+        </ul>
+        <a href="{{ url_for('module', module_key='descarbonizacao') }}" class="module-cta green-cta">
+          Acessar Módulo →
+        </a>
+      </div>
+
+      <!-- Módulo 2: Eficiência Energética -->
+      <div class="module-card yellow-card">
+        <div class="module-card-header">
+          <div class="module-icon-large">💡</div>
+          <div class="module-badge yellow-badge">6 Passos</div>
+        </div>
+        <h3 class="module-card-title">Eficiência Energética</h3>
+        <p class="module-card-desc">
+          Aprenda a diagnosticar, planejar e implementar medidas de eficiência energética
+          em edificações, indústrias e residências, com foco em ROI e sustentabilidade.
+        </p>
+        <ul class="module-steps-preview">
+          <li>🔍 Diagnóstico Energético</li>
+          <li>📋 Metas e Prioridades</li>
+          <li>🔧 Modernização de Sistemas</li>
+          <li>☀️ Energia Renovável</li>
+          <li>🤖 Automação e Monitoramento</li>
+          <li>👥 Engajamento de Pessoas</li>
+        </ul>
+        <a href="{{ url_for('module', module_key='eficiencia-energetica') }}" class="module-cta yellow-cta">
+          Acessar Módulo →
+        </a>
+      </div>
+
+      <!-- Módulo 3: Performance Sustentável -->
+      <div class="module-card blue-card">
+        <div class="module-card-header">
+          <div class="module-icon-large">🏆</div>
+          <div class="module-badge blue-badge">6 Passos</div>
+        </div>
+        <h3 class="module-card-title">Performance Sustentável</h3>
+        <p class="module-card-desc">
+          Integre ESG à estratégia do negócio, defina KPIs de sustentabilidade,
+          construa cadeias de valor responsáveis e lidere a transição sustentável.
+        </p>
+        <ul class="module-steps-preview">
+          <li>🔎 Avaliação de Maturidade ESG</li>
+          <li>🗺️ Integração à Estratégia</li>
+          <li>📊 KPIs de Sustentabilidade</li>
+          <li>🔗 Cadeia de Valor Sustentável</li>
+          <li>📣 Reporte com Transparência</li>
+          <li>🚀 Inovação e Liderança</li>
+        </ul>
+        <a href="{{ url_for('module', module_key='performance-sustentavel') }}" class="module-cta blue-cta">
+          Acessar Módulo →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE SECTION -->
+<section class="timeline-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Jornada Sugerida</span>
+      <h2 class="section-title">Como Começar sua Jornada</h2>
+      <p class="section-subtitle">Recomendamos seguir esta sequência para uma implementação completa e integrada.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot green-dot">1</div>
+        <div class="timeline-content">
+          <h4>Comece pela Descarbonização</h4>
+          <p>Mapeie suas emissões e entenda seu ponto de partida. Sem dados, não há estratégia.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot yellow-dot">2</div>
+        <div class="timeline-content">
+          <h4>Implemente Eficiência Energética</h4>
+          <p>Reduza o consumo na fonte. Eficiência energética é a forma mais barata de energia.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot blue-dot">3</div>
+        <div class="timeline-content">
+          <h4>Consolide a Performance Sustentável</h4>
+          <p>Integre tudo à estratégia, meça resultados e comunique com transparência.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot gray-dot">∞</div>
+        <div class="timeline-content">
+          <h4>Melhoria Contínua</h4>
+          <p>Sustentabilidade é uma jornada, não um destino. Revise, aprenda e evolua continuamente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Pronto para transformar sua organização?</h2>
+      <p>Comece pelo primeiro módulo e dê o primeiro passo rumo a um futuro de baixo carbono.</p>
+      <a href="{{ url_for('module', module_key='descarbonizacao') }}" class="btn btn-white">
+        Iniciar com Descarbonização 🌍
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Passo {{ step_number }}: {{ step.title }} — {{ module.title }}{% endblock %}
+
+{% block content %}
+
+<!-- STEP HERO -->
+<section class="step-hero {{ module.color }}-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ url_for('index') }}">Início</a>
+      <span>›</span>
+      <a href="{{ url_for('module', module_key=module_key) }}">{{ module.title }}</a>
+      <span>›</span>
+      <span>Passo {{ step_number }}</span>
+    </div>
+    <div class="step-hero-content">
+      <div class="step-hero-meta">
+        <span class="step-hero-module">{{ module.icon }} {{ module.title }}</span>
+        <span class="step-hero-progress">Passo {{ step_number }} de {{ total_steps }}</span>
+      </div>
+      <h1 class="step-hero-title">
+        <span class="step-hero-icon">{{ step.icon }}</span>
+        {{ step.title }}
+      </h1>
+      <!-- Progress Bar -->
+      <div class="step-progress-bar">
+        <div class="step-progress-fill {{ module.color }}-fill" style="width: {{ (step_number / total_steps * 100)|int }}%"></div>
+      </div>
+      <div class="step-progress-label">
+        {{ (step_number / total_steps * 100)|int }}% do módulo concluído
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP CONTENT -->
+<section class="step-content-section">
+  <div class="container">
+    <div class="step-layout">
+
+      <!-- SIDEBAR: Navegação dos Passos -->
+      <aside class="step-sidebar">
+        <div class="sidebar-card">
+          <h4 class="sidebar-title">{{ module.icon }} {{ module.title }}</h4>
+          <nav class="sidebar-nav">
+            {% for s in module.steps %}
+            <a href="{{ url_for('step', module_key=module_key, step_number=s.number) }}"
+               class="sidebar-step {% if s.number == step_number %}sidebar-step-active {{ module.color }}-active{% elif s.number < step_number %}sidebar-step-done{% endif %}">
+              <span class="sidebar-step-num {% if s.number <= step_number %}{{ module.color }}-num{% endif %}">
+                {% if s.number < step_number %}✓{% else %}{{ s.number }}{% endif %}
+              </span>
+              <span class="sidebar-step-name">{{ s.title }}</span>
+            </a>
+            {% endfor %}
+          </nav>
+          <a href="{{ url_for('module', module_key=module_key) }}" class="sidebar-back">
+            ← Voltar ao módulo
+          </a>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <article class="step-article">
+
+        <!-- Descrição -->
+        <div class="step-description-box">
+          <p class="step-description">{{ step.description }}</p>
+        </div>
+
+        <!-- Detalhes -->
+        <div class="step-details-section">
+          <h2 class="step-details-title">O que fazer neste passo</h2>
+          <ul class="step-details-list">
+            {% for detail in step.details %}
+            <li class="step-detail-item">
+              <span class="step-detail-check {{ module.color }}-check">✓</span>
+              <span>{{ detail }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <!-- Dica -->
+        <div class="step-tip-box {{ module.color }}-tip">
+          <div class="tip-header">
+            <span class="tip-icon">💡</span>
+            <span class="tip-label">Dica Prática</span>
+          </div>
+          <p>{{ step.tip }}</p>
+        </div>
+
+        <!-- Navegação entre passos -->
+        <div class="step-navigation">
+          {% if prev_step %}
+          <a href="{{ url_for('step', module_key=module_key, step_number=step_number - 1) }}" class="step-nav-btn step-nav-prev">
+            <span class="step-nav-arrow">←</span>
+            <div class="step-nav-info">
+              <span class="step-nav-label">Passo anterior</span>
+              <span class="step-nav-title">{{ prev_step.title }}</span>
+            </div>
+          </a>
+          {% else %}
+          <a href="{{ url_for('module', module_key=module_key) }}" class="step-nav-btn step-nav-prev">
+            <span class="step-nav-arrow">←</span>
+            <div class="step-nav-info">
+              <span class="step-nav-label">Voltar para</span>
+              <span class="step-nav-title">Visão geral do módulo</span>
+            </div>
+          </a>
+          {% endif %}
+
+          {% if next_step %}
+          <a href="{{ url_for('step', module_key=module_key, step_number=step_number + 1) }}" class="step-nav-btn step-nav-next {{ module.color }}-nav-next">
+            <div class="step-nav-info">
+              <span class="step-nav-label">Próximo passo</span>
+              <span class="step-nav-title">{{ next_step.title }}</span>
+            </div>
+            <span class="step-nav-arrow">→</span>
+          </a>
+          {% else %}
+          <a href="{{ url_for('module', module_key=module_key) }}" class="step-nav-btn step-nav-next {{ module.color }}-nav-next">
+            <div class="step-nav-info">
+              <span class="step-nav-label">Módulo concluído!</span>
+              <span class="step-nav-title">Ver resumo do módulo</span>
+            </div>
+            <span class="step-nav-arrow">🎉</span>
+          </a>
+          {% endif %}
+        </div>
+
+      </article>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
