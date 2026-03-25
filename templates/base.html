@@ -24,6 +24,7 @@
       </button>
       <ul class="nav-menu" id="navMenu">
         <li><a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Início</a></li>
+        {% if current_user.is_authenticated %}
         <li class="nav-dropdown">
           <a href="#" class="nav-link dropdown-toggle">Módulos ▾</a>
           <ul class="dropdown-menu">
@@ -33,10 +34,34 @@
           </ul>
         </li>
         <li><a href="{{ url_for('glossario') }}" class="nav-link {% if request.endpoint == 'glossario' %}active{% endif %}">Glossário</a></li>
+        {% endif %}
         <li><a href="{{ url_for('sobre') }}" class="nav-link {% if request.endpoint == 'sobre' %}active{% endif %}">Sobre</a></li>
+        
+        {% if current_user.is_authenticated %}
+        <li class="nav-user">
+          <span class="nav-user-name">👤 {{ current_user.username }}</span>
+          <a href="{{ url_for('logout') }}" class="nav-link nav-logout">Sair</a>
+        </li>
+        {% else %}
+        <li><a href="{{ url_for('login') }}" class="nav-link nav-login">Entrar</a></li>
+        {% endif %}
       </ul>
     </div>
   </nav>
+
+  <!-- ALERTS -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="alerts-container">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+            {{ message }}
+            <button class="alert-close" onclick="this.parentElement.style.display='none';">×</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
 
   <!-- MAIN CONTENT -->
   <main class="main-content">
@@ -54,15 +79,15 @@
       <div class="footer-links">
         <h4>Módulos</h4>
         <ul>
-          <li><a href="{{ url_for('module', module_key='descarbonizacao') }}">Descarbonização</a></li>
-          <li><a href="{{ url_for('module', module_key='eficiencia-energetica') }}">Eficiência Energética</a></li>
-          <li><a href="{{ url_for('module', module_key='performance-sustentavel') }}">Performance Sustentável</a></li>
+          <li><a href="{{ url_for('module', module_key='descarbonizacao') if current_user.is_authenticated else url_for('login') }}">Descarbonização</a></li>
+          <li><a href="{{ url_for('module', module_key='eficiencia-energetica') if current_user.is_authenticated else url_for('login') }}">Eficiência Energética</a></li>
+          <li><a href="{{ url_for('module', module_key='performance-sustentavel') if current_user.is_authenticated else url_for('login') }}">Performance Sustentável</a></li>
         </ul>
       </div>
       <div class="footer-links">
         <h4>Recursos</h4>
         <ul>
-          <li><a href="{{ url_for('glossario') }}">Glossário</a></li>
+          <li><a href="{{ url_for('glossario') if current_user.is_authenticated else url_for('login') }}">Glossário</a></li>
           <li><a href="{{ url_for('sobre') }}">Sobre o Projeto</a></li>
         </ul>
       </div>

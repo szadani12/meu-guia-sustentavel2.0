@@ -23,12 +23,12 @@
       e performance sustentável na sua organização ou vida pessoal.
     </p>
     <div class="hero-actions">
-      <a href="{{ url_for('module', module_key='descarbonizacao') }}" class="btn btn-primary">
-        Começar Agora
-      </a>
-      <a href="#modulos" class="btn btn-outline">
-        Ver Módulos
-      </a>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('module', module_key='descarbonizacao') }}" class="btn btn-primary">Começar Agora</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Entrar e Começar</a>
+      {% endif %}
+      <a href="#modulos" class="btn btn-outline">Ver Módulos</a>
     </div>
     <div class="hero-stats">
       <div class="stat">
@@ -82,7 +82,6 @@
     </div>
 
     <div class="modules-grid">
-
       <!-- Módulo 1: Descarbonização -->
       <div class="module-card green-card">
         <div class="module-card-header">
@@ -101,7 +100,7 @@
           <li>🌱 Compensação de Emissões</li>
           <li>📈 Monitoramento Contínuo</li>
         </ul>
-        <a href="{{ url_for('module', module_key='descarbonizacao') }}" class="module-cta green-cta">
+        <a href="{{ url_for('module', module_key='descarbonizacao') if current_user.is_authenticated else url_for('login') }}" class="module-cta green-cta">
           Acessar Módulo →
         </a>
       </div>
@@ -125,7 +124,7 @@
           <li>🤖 Automação e Monitoramento</li>
           <li>👥 Engajamento de Pessoas</li>
         </ul>
-        <a href="{{ url_for('module', module_key='eficiencia-energetica') }}" class="module-cta yellow-cta">
+        <a href="{{ url_for('module', module_key='eficiencia-energetica') if current_user.is_authenticated else url_for('login') }}" class="module-cta yellow-cta">
           Acessar Módulo →
         </a>
       </div>
@@ -149,11 +148,10 @@
           <li>📣 Reporte com Transparência</li>
           <li>🚀 Inovação e Liderança</li>
         </ul>
-        <a href="{{ url_for('module', module_key='performance-sustentavel') }}" class="module-cta blue-cta">
+        <a href="{{ url_for('module', module_key='performance-sustentavel') if current_user.is_authenticated else url_for('login') }}" class="module-cta blue-cta">
           Acessar Módulo →
         </a>
       </div>
-
     </div>
   </div>
 </section>
@@ -205,9 +203,15 @@
     <div class="cta-box">
       <h2>Pronto para transformar sua organização?</h2>
       <p>Comece pelo primeiro módulo e dê o primeiro passo rumo a um futuro de baixo carbono.</p>
-      <a href="{{ url_for('module', module_key='descarbonizacao') }}" class="btn btn-white">
-        Iniciar com Descarbonização 🌍
-      </a>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('module', module_key='descarbonizacao') }}" class="btn btn-white">
+          Iniciar com Descarbonização 🌍
+        </a>
+      {% else %}
+        <a href="{{ url_for('cadastro') }}" class="btn btn-white">
+          Criar Conta e Começar 🌍
+        </a>
+      {% endif %}
     </div>
   </div>
 </section>

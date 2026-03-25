@@ -116,9 +116,13 @@
         <div class="about-cta-card">
           <h3>Comece agora</h3>
           <p>Escolha o módulo que melhor se encaixa no seu momento atual.</p>
-          <a href="{{ url_for('module', module_key='descarbonizacao') }}" class="btn btn-primary" style="width:100%;text-align:center;display:block;margin-bottom:0.75rem;">🌍 Descarbonização</a>
-          <a href="{{ url_for('module', module_key='eficiencia-energetica') }}" class="btn btn-outline" style="width:100%;text-align:center;display:block;margin-bottom:0.75rem;">💡 Eficiência Energética</a>
-          <a href="{{ url_for('module', module_key='performance-sustentavel') }}" class="btn btn-outline" style="width:100%;text-align:center;display:block;">🏆 Performance Sustentável</a>
+          {% if current_user.is_authenticated %}
+            <a href="{{ url_for('module', module_key='descarbonizacao') }}" class="btn btn-primary" style="width:100%;text-align:center;display:block;margin-bottom:0.75rem;">🌍 Descarbonização</a>
+            <a href="{{ url_for('module', module_key='eficiencia-energetica') }}" class="btn btn-outline" style="width:100%;text-align:center;display:block;margin-bottom:0.75rem;">💡 Eficiência Energética</a>
+            <a href="{{ url_for('module', module_key='performance-sustentavel') }}" class="btn btn-outline" style="width:100%;text-align:center;display:block;">🏆 Performance Sustentável</a>
+          {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-primary" style="width:100%;text-align:center;display:block;">Entrar para Acessar</a>
+          {% endif %}
         </div>
 
         <div class="about-disclaimer-card">
